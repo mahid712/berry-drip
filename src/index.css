@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bodoni Moda", Georgia, serif;
+  --font-script: "Lobster Two", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Berry Drip Brand Palette from Profile Avatar & Physical Menu */
+  --color-cocoa-950: #1a0b07;
+  --color-cocoa-900: #29130d;
+  --color-cocoa-850: #361912;
+  --color-cocoa-800: #462118;
+  --color-cocoa-700: #5b2c20;
+  --color-cocoa-600: #753e2d;
+
+  --color-berry-900: #540d16;
+  --color-berry-800: #701320;
+  --color-berry-700: #991826;
+  --color-berry-600: #c01e2e;
+  --color-berry-500: #dc2838;
+
+  --color-cream-50: #fcf9f4;
+  --color-cream-100: #f7efe5;
+  --color-cream-200: #ede0cf;
+  --color-cream-300: #dcc8b0;
+  --color-cream-400: #b89c82;
+
+  --color-gold-300: #f3d79b;
+  --color-gold-400: #d6ae5b;
+  --color-gold-500: #a57a34;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8f2ea;
+    color: #2c140e;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8f2ea;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Physical Patisserie Graph-Paper Ledger Surface (matches Berry Drip printed menu!) */
+.patisserie-ledger-bg {
+  background-color: #faf4ec;
+  background-image:
+    linear-gradient(to right, rgba(130, 82, 58, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 82, 58, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Tactile Espresso Cocoa Leather Surface (matches IG Profile Avatar!) */
+.cocoa-leather-bg {
+  background-color: #2b130d;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(112, 19, 32, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(96, 48, 32, 0.42) 0%, transparent 50%),
+    linear-gradient(180deg, #3c1c14 0%, #2b130d 65%, #200d09 100%);
+}
+
+/* Skeuomorphic Raised Cocoa Panel */
+.skeuo-cocoa-panel {
+  background: linear-gradient(168deg, #4b251b 0%, #361912 60%, #27100b 100%);
+  border: 1px solid rgba(255, 232, 214, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 226, 0.2),
+    inset 0 -2px 5px rgba(12, 4, 2, 0.55),
+    0 14px 30px rgba(24, 9, 5, 0.35),
+    0 3px 8px rgba(24, 9, 5, 0.25);
+}
+
+/* Skeuomorphic Warm Cream Menu Sheet */
+.skeuo-parchment-card {
+  background: linear-gradient(175deg, #fffdf9 0%, #f8efe4 70%, #f1e3d3 100%);
+  border: 1px solid rgba(138, 96, 62, 0.28);
+  color: #2c140e;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 4px rgba(130, 82, 58, 0.08),
+    0 10px 24px rgba(42, 18, 11, 0.11),
+    0 2px 6px rgba(42, 18, 11, 0.08);
+}
+
+/* Recessed Cocoa Groove */
+.skeuo-recessed-well {
+  background: linear-gradient(180deg, #1d0c08 0%, #2b140e 100%);
+  border: 1px solid rgba(255, 224, 204, 0.09);
+  box-shadow:
+    inset 0 2.5px 7px rgba(8, 2, 1, 0.78),
+    0 1px 0 rgba(255, 235, 220, 0.12);
+}
+
+/* Recessed Cream Tray */
+.skeuo-recessed-cream {
+  background: linear-gradient(180deg, #ecdecb 0%, #f5ebde 100%);
+  border: 1px solid rgba(132, 86, 56, 0.2);
+  box-shadow:
+    inset 0 2px 5px rgba(88, 46, 28, 0.13),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Tactile Ruby Glaze Button */
+.skeuo-berry-btn {
+  background: linear-gradient(180deg, #de2e3d 0%, #b71928 55%, #89101c 100%);
+  border: 1px solid #630b14;
+  color: #fff9f7;
+  text-shadow: 0 1px 1px rgba(42, 4, 8, 0.55);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 198, 204, 0.45),
+    inset 0 -2px 3px rgba(64, 5, 11, 0.4),
+    0 4px 10px rgba(82, 12, 18, 0.28);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.skeuo-berry-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 208, 214, 0.55),
+    inset 0 -2px 3px rgba(64, 5, 11, 0.4),
+    0 7px 16px rgba(82, 12, 18, 0.34);
+}
+
+.skeuo-berry-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(56, 4, 10, 0.65);
+}
+
+/* Tactile Chocolate Button */
+.skeuo-chocolate-btn {
+  background: linear-gradient(180deg, #5d3225 0%, #422017 55%, #2b130d 100%);
+  border: 1px solid #1d0c08;
+  color: #fdf6f0;
+  text-shadow: 0 1px 1px rgba(10, 4, 2, 0.7);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 224, 205, 0.26),
+    inset 0 -2px 3px rgba(10, 4, 2, 0.5),
+    0 4px 10px rgba(26, 10, 6, 0.25);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.skeuo-chocolate-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 232, 216, 0.34),
+    inset 0 -2px 3px rgba(10, 4, 2, 0.5),
+    0 7px 16px rgba(26, 10, 6, 0.32);
+}
+
+.skeuo-chocolate-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(10, 4, 2, 0.75);
+}
+
+.skeuo-parchment-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #f3e6d6 100%);
+  border: 1px solid rgba(114, 68, 44, 0.28);
+  color: #361b14;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 3px 8px rgba(42, 18, 11, 0.12);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skeuo-parchment-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 6px 14px rgba(42, 18, 11, 0.18);
+}
+
+.skeuo-parchment-btn:active {
+  transform: translateY(1px);
+}
+
+/* Smooth Motion Keyframes */
+@keyframes bd-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bd-img-reveal {
+  from {
+    opacity: 0.35;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bd-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bd-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-bd-enter {
+  animation: bd-panel-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bd-img {
+  animation: bd-img-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bd-overlay {
+  animation: bd-overlay-in 220ms ease-out both;
+}
+
+.animate-bd-dialog {
+  animation: bd-dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bd-enter,
+  .animate-bd-img,
+  .animate-bd-overlay,
+  .animate-bd-dialog {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Brushed Champagne Brass Plaque (matches Berry Drip menu price boxes!) */
+.skeuo-foil-seal {
+  background: linear-gradient(155deg, #f3e1b9 0%, #dcc182 52%, #c29e53 100%);
+  border: 1px solid #96722b;
+  color: #311909;
+  text-shadow: 0 1px 0 rgba(255, 248, 226, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 236, 0.85),
+    inset 0 -1px 2px rgba(108, 72, 18, 0.28),
+    0 2px 6px rgba(32, 14, 6, 0.22);
+}
+
+.skeuo-photo-bezel {
+  background: #200e09;
+  padding: 5px;
+  border-radius: 16px;
+  border: 1px solid rgba(132, 86, 56, 0.35);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.72),
+    0 2px 0 rgba(255, 255, 255, 0.75);
+}
